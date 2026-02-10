@@ -1,0 +1,323 @@
+/* HERO - Seção principal de abertura */
+
+.hero {
+  position: relative;
+  padding-top: 120px; /* Offset para header fixo */
+  padding-bottom: var(--espacamento-xxl);
+  background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+  overflow: hidden;
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacamento-xxl);
+}
+
+/* Conteúdo textual */
+.hero-conteudo {
+  flex: 1;
+  animation: fade-in 0.8s ease-out;
+}
+
+.hero-saudacao {
+  font-size: var(--tamanho-pequeno);
+  color: var(--cor-secundaria);
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: var(--espacamento-md);
+  animation: slide-in-up 0.8s ease-out;
+}
+
+.hero-titulo {
+  font-size: var(--tamanho-h1);
+  color: var(--cor-preto);
+  margin-bottom: var(--espacamento-md);
+  line-height: 1.1;
+  font-weight: 400;
+  animation: slide-in-up 0.8s ease-out 0.1s both;
+}
+
+.hero-especialidade {
+  font-size: 1.5rem;
+  color: var(--cor-secundaria);
+  font-weight: 500;
+  margin-bottom: var(--espacamento-md);
+  animation: slide-in-up 0.8s ease-out 0.2s both;
+}
+
+.hero-descricao {
+  font-size: 1.125rem;
+  color: var(--cor-cinza-escuro);
+  margin-bottom: var(--espacamento-lg);
+  line-height: 1.8;
+  max-width: 500px;
+  animation: slide-in-up 0.8s ease-out 0.3s both;
+}
+
+/* Botões CTA */
+.hero-botoes {
+  display: flex;
+  gap: var(--espacamento-md);
+  margin-bottom: var(--espacamento-xxl);
+  animation: slide-in-up 0.8s ease-out 0.4s both;
+  flex-wrap: wrap;
+}
+
+.hero-botoes .btn-primario,
+.hero-botoes .btn-secundario {
+  padding: 1rem 1.75rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.hero-botoes .btn-primario {
+  box-shadow: var(--sombra-media);
+}
+
+.hero-botoes .btn-primario:hover {
+  box-shadow: var(--sombra-forte);
+  transform: translateY(-2px);
+}
+
+/* Informações rápidas */
+.hero-info {
+  display: flex;
+  gap: var(--espacamento-xl);
+  padding-top: var(--espacamento-lg);
+  border-top: 1px solid var(--cor-linha);
+  animation: slide-in-up 0.8s ease-out 0.5s both;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.info-numero {
+  font-size: 1.75rem;
+  color: var(--cor-secundaria);
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.info-texto {
+  font-size: var(--tamanho-pequeno);
+  color: var(--cor-cinza-medio);
+  margin-top: 0.5rem;
+}
+
+/* Imagem */
+.hero-imagem {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fade-in 1s ease-out 0.3s both;
+}
+
+.hero-imagem-frame {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 3 / 4;
+}
+
+.hero-foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: var(--sombra-forte);
+  border: 4px solid var(--cor-secundaria);
+  transition: transform var(--transicao-normal);
+}
+
+.hero-imagem-frame:hover .hero-foto {
+  transform: scale(1.02);
+}
+
+/* Badge de destaque */
+.hero-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+  padding: var(--espacamento-sm) var(--espacamento-md);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: var(--sombra-media);
+  animation: slide-in-up 0.8s ease-out 0.6s both;
+}
+
+.hero-badge span {
+  display: block;
+}
+
+/* Onda decorativa na base */
+.hero-onda {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,60 Q300,30 600,60 T1200,60 L1200,130 L0,130 Z" fill="white"/></svg>');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Responsividade - Tablet */
+@media (max-width: 1024px) {
+  .hero-container {
+    gap: var(--espacamento-lg);
+  }
+
+  .hero-titulo {
+    font-size: 2.5rem;
+  }
+
+  .hero-especialidade {
+    font-size: 1.25rem;
+  }
+
+  .hero-descricao {
+    font-size: 1rem;
+  }
+
+  .hero-botoes {
+    gap: var(--espacamento-sm);
+  }
+
+  .hero-info {
+    gap: var(--espacamento-lg);
+  }
+}
+
+/* Responsividade - Mobile */
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 100px;
+    padding-bottom: var(--espacamento-lg);
+  }
+
+  .hero-container {
+    flex-direction: column;
+    gap: var(--espacamento-lg);
+  }
+
+  .hero-conteudo {
+    text-align: center;
+  }
+
+  .hero-titulo {
+    font-size: 2rem;
+  }
+
+  .hero-especialidade {
+    font-size: 1.1rem;
+  }
+
+  .hero-descricao {
+    font-size: 0.95rem;
+    max-width: 100%;
+  }
+
+  .hero-saudacao {
+    margin-bottom: var(--espacamento-sm);
+  }
+
+  .hero-botoes {
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: var(--espacamento-lg);
+  }
+
+  .hero-botoes .btn-primario,
+  .hero-botoes .btn-secundario {
+    width: 100%;
+    padding: 1rem 1.5rem;
+  }
+
+  .hero-info {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: var(--espacamento-md);
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .info-item {
+    align-items: center;
+  }
+
+  .info-numero {
+    font-size: 1.5rem;
+  }
+
+  .info-texto {
+    font-size: 0.8rem;
+  }
+
+  .hero-imagem-frame {
+    max-width: 300px;
+  }
+
+  .hero-badge {
+    bottom: 15px;
+    left: 15px;
+    padding: 0.6rem 1rem;
+    font-size: 0.75rem;
+  }
+
+  .hero-onda {
+    height: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding-top: 80px;
+    padding-bottom: var(--espacamento-lg);
+  }
+
+  .hero-titulo {
+    font-size: 1.5rem;
+  }
+
+  .hero-especialidade {
+    font-size: 1rem;
+  }
+
+  .hero-descricao {
+    font-size: 0.9rem;
+    margin-bottom: var(--espacamento-md);
+  }
+
+  .hero-botoes {
+    margin-bottom: var(--espacamento-lg);
+  }
+
+  .hero-botoes .btn-primario,
+  .hero-botoes .btn-secundario {
+    padding: 0.9rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .info-numero {
+    font-size: 1.25rem;
+  }
+
+  .info-texto {
+    font-size: 0.7rem;
+  }
+
+  .hero-imagem-frame {
+    max-width: 250px;
+  }
+}

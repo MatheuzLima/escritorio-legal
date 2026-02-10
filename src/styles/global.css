@@ -1,0 +1,555 @@
+/* ============================================================================
+   ESTILOS GLOBAIS - LANDING PAGE PREMIUM PARA ADVOGADOS
+   Design sóbrio, elegante e profissional
+   ============================================================================ */
+
+:root {
+  /* Cores Premium - Paleta Jurídica */
+  --cor-primaria: #001a4d; /* Azul-marinho escuro */
+  --cor-secundaria: #c9a961; /* Dourado suave */
+  --cor-preto: #1a1a1a; /* Preto profundo */
+  --cor-branco: #ffffff; /* Branco puro */
+  --cor-cinza-claro: #f5f5f5; /* Cinza leve para fundos */
+  --cor-cinza-medio: #999999; /* Cinza médio para textos */
+  --cor-cinza-escuro: #333333; /* Cinza escuro */
+  --cor-linha: #e0e0e0; /* Cinza para bordas */
+  --cor-destaque: #d4a574; /* Dourado mais vibrante */
+  --cor-sucesso: #27ae60; /* Verde para validação */
+  --cor-sombra: rgba(0, 26, 77, 0.1); /* Sombra premium */
+
+  /* Tipografia */
+  --fonte-titulo: 'Georgia', 'Garamond', serif; /* Serifa elegante para títulos */
+  --fonte-corpo: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif; /* Sans-serif moderna */
+
+  /* Espaçamento */
+  --espacamento-xs: 0.5rem;
+  --espacamento-sm: 1rem;
+  --espacamento-md: 1.5rem;
+  --espacamento-lg: 2rem;
+  --espacamento-xl: 3rem;
+  --espacamento-xxl: 4rem;
+
+  /* Tamanhos de fonte */
+  --tamanho-h1: 3.5rem;
+  --tamanho-h2: 2.5rem;
+  --tamanho-h3: 1.75rem;
+  --tamanho-h4: 1.5rem;
+  --tamanho-texto: 1rem;
+  --tamanho-pequeno: 0.875rem;
+
+  /* Transições e animações */
+  --transicao-rapida: 0.2s ease-in-out;
+  --transicao-normal: 0.3s ease-in-out;
+  --transicao-lenta: 0.5s ease-in-out;
+
+  /* Sombras */
+  --sombra-leve: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --sombra-media: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --sombra-forte: 0 8px 32px rgba(0, 0, 0, 0.15);
+
+  /* Largura máxima */
+  --largura-max: 1200px;
+}
+
+/* ============================================================================
+   RESET E CONFIGURAÇÕES BÁSICAS
+   ============================================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--fonte-corpo);
+  color: var(--cor-preto);
+  background-color: var(--cor-branco);
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+}
+
+/* ============================================================================
+   TIPOGRAFIA
+   ============================================================================ */
+
+h1 {
+  font-family: var(--fonte-titulo);
+  font-size: var(--tamanho-h1);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--cor-preto);
+  margin-bottom: var(--espacamento-lg);
+}
+
+h2 {
+  font-family: var(--fonte-titulo);
+  font-size: var(--tamanho-h2);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--cor-preto);
+  margin-bottom: var(--espacamento-md);
+}
+
+h3 {
+  font-family: var(--fonte-titulo);
+  font-size: var(--tamanho-h3);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--cor-preto);
+  margin-bottom: var(--espacamento-md);
+}
+
+h4 {
+  font-family: var(--fonte-titulo);
+  font-size: var(--tamanho-h4);
+  font-weight: 500;
+  color: var(--cor-preto);
+  margin-bottom: var(--espacamento-sm);
+}
+
+p {
+  font-size: var(--tamanho-texto);
+  color: var(--cor-cinza-escuro);
+  margin-bottom: var(--espacamento-md);
+  line-height: 1.8;
+}
+
+small {
+  font-size: var(--tamanho-pequeno);
+  color: var(--cor-cinza-medio);
+}
+
+/* Acentos de cor em títulos */
+h1 span,
+h2 span {
+  color: var(--cor-secundaria);
+}
+
+/* ============================================================================
+   LINKS E BOTÕES
+   ============================================================================ */
+
+a {
+  color: var(--cor-primaria);
+  text-decoration: none;
+  transition: color var(--transicao-rapida);
+}
+
+a:hover {
+  color: var(--cor-secundaria);
+}
+
+/* Botão primário */
+.btn-primario {
+  display: inline-block;
+  padding: var(--espacamento-sm) var(--espacamento-lg);
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+  font-family: var(--fonte-corpo);
+  font-size: var(--tamanho-texto);
+  font-weight: 500;
+  border: 2px solid var(--cor-primaria);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all var(--transicao-rapida);
+  text-align: center;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+.btn-primario:hover {
+  background-color: var(--cor-branco);
+  color: var(--cor-primaria);
+  box-shadow: var(--sombra-media);
+}
+
+.btn-primario:active {
+  transform: translateY(2px);
+}
+
+/* Botão secundário */
+.btn-secundario {
+  display: inline-block;
+  padding: var(--espacamento-sm) var(--espacamento-lg);
+  background-color: transparent;
+  color: var(--cor-primaria);
+  font-family: var(--fonte-corpo);
+  font-size: var(--tamanho-texto);
+  font-weight: 500;
+  border: 2px solid var(--cor-primaria);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all var(--transicao-rapida);
+  text-align: center;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+.btn-secundario:hover {
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+  box-shadow: var(--sombra-media);
+}
+
+/* Botão com destaque dourado */
+.btn-destaque {
+  display: inline-block;
+  padding: var(--espacamento-sm) var(--espacamento-lg);
+  background-color: var(--cor-secundaria);
+  color: var(--cor-preto);
+  font-family: var(--fonte-corpo);
+  font-size: var(--tamanho-texto);
+  font-weight: 500;
+  border: 2px solid var(--cor-secundaria);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all var(--transicao-rapida);
+  text-align: center;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+.btn-destaque:hover {
+  background-color: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+  box-shadow: var(--sombra-media);
+}
+
+/* ============================================================================
+   CONTAINER E LAYOUT
+   ============================================================================ */
+
+.container {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 0 var(--espacamento-lg);
+}
+
+.secao {
+  padding: var(--espacamento-xxl) 0;
+}
+
+.secao-clara {
+  background-color: var(--cor-branco);
+}
+
+.secao-escura {
+  background-color: var(--cor-cinza-claro);
+}
+
+.secao-premium {
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+}
+
+.secao-premium h2,
+.secao-premium h3,
+.secao-premium h4 {
+  color: var(--cor-branco);
+}
+
+.secao-premium a {
+  color: var(--cor-secundaria);
+}
+
+/* ============================================================================
+   GRID E FLEXBOX
+   ============================================================================ */
+
+.grid {
+  display: grid;
+  gap: var(--espacamento-lg);
+}
+
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.flex {
+  display: flex;
+  gap: var(--espacamento-md);
+}
+
+.flex-coluna {
+  flex-direction: column;
+}
+
+.flex-center {
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-between {
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ============================================================================
+   CARDS
+   ============================================================================ */
+
+.card {
+  background-color: var(--cor-branco);
+  border: 1px solid var(--cor-linha);
+  border-radius: 8px;
+  padding: var(--espacamento-lg);
+  transition: all var(--transicao-normal);
+  box-shadow: var(--sombra-leve);
+}
+
+.card:hover {
+  box-shadow: var(--sombra-media);
+  transform: translateY(-4px);
+}
+
+.card-dark {
+  background-color: var(--cor-cinza-claro);
+}
+
+.card-premium {
+  border: 2px solid var(--cor-secundaria);
+  box-shadow: 0 4px 16px rgba(201, 169, 97, 0.15);
+}
+
+.card-premium:hover {
+  box-shadow: 0 8px 32px rgba(201, 169, 97, 0.25);
+}
+
+/* ============================================================================
+   IMAGENS
+   ============================================================================ */
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.img-redonda {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.img-bordada {
+  border: 3px solid var(--cor-secundaria);
+}
+
+/* ============================================================================
+   BARRAS E DIVISORES
+   ============================================================================ */
+
+.divisor {
+  height: 1px;
+  background-color: var(--cor-linha);
+  margin: var(--espacamento-lg) 0;
+}
+
+.barra-dourada {
+  height: 4px;
+  background-color: var(--cor-secundaria);
+  border-radius: 2px;
+  margin: var(--espacamento-md) 0;
+}
+
+/* ============================================================================
+   RESPONSIVIDADE
+   ============================================================================ */
+
+@media (max-width: 1024px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  h2 {
+    font-size: 1.875rem;
+  }
+
+  h3 {
+    font-size: 1.375rem;
+  }
+
+  .secao {
+    padding: var(--espacamento-xl) 0;
+  }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.125rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+  }
+
+  .container {
+    padding: 0 var(--espacamento-md);
+  }
+
+  .secao {
+    padding: var(--espacamento-lg) 0;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-primario,
+  .btn-secundario,
+  .btn-destaque {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  h3 {
+    font-size: 1rem;
+  }
+
+  .container {
+    padding: 0 var(--espacamento-sm);
+  }
+
+  .flex {
+    flex-direction: column;
+  }
+
+  .secao {
+    padding: var(--espacamento-lg) 0;
+  }
+}
+
+/* ============================================================================
+   ANIMAÇÕES
+   ============================================================================ */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(201, 169, 97, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(201, 169, 97, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(201, 169, 97, 0);
+  }
+}
+
+.animacao-entrada {
+  animation: fade-in 0.6s ease-in;
+}
+
+.animacao-slide {
+  animation: slide-in-up 0.6s ease-out;
+}
+
+/* ============================================================================
+   BOTÃO FLUTUANTE DE WHATSAPP
+   ============================================================================ */
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  text-decoration: none;
+  z-index: 999;
+  transition: all var(--transicao-rapida);
+  animation: pop-in 0.5s ease-out;
+}
+
+.whatsapp-float:hover {
+  background-color: #20ba5c;
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp-float:active {
+  transform: scale(0.95);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .whatsapp-float {
+    bottom: 20px;
+    right: 20px;
+    width: 55px;
+    height: 55px;
+    font-size: 1.8rem;
+  }
+}

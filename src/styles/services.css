@@ -1,0 +1,127 @@
+/* SERVICES - Seção de áreas de atuação */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--espacamento-lg);
+  animation: fade-in 0.8s ease-out;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--cor-branco);
+  padding: var(--espacamento-lg);
+  border-radius: 8px;
+  transition: all var(--transicao-normal);
+  box-shadow: var(--sombra-leve);
+}
+
+.service-card:hover {
+  box-shadow: var(--sombra-forte);
+  transform: translateY(-8px);
+}
+
+/* Ícone */
+.service-icon {
+  font-size: 3rem;
+  margin-bottom: var(--espacamento-md);
+  display: inline-block;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--cor-cinza-claro);
+  border-radius: 8px;
+  transition: all var(--transicao-rapida);
+}
+
+.service-card:hover .service-icon {
+  background-color: var(--cor-secundaria);
+  transform: scale(1.1);
+}
+
+/* Título */
+.service-card h3 {
+  color: var(--cor-preto);
+  margin-bottom: var(--espacamento-sm);
+  font-size: var(--tamanho-h4);
+}
+
+/* Descrição */
+.service-descricao {
+  flex-grow: 1;
+  margin-bottom: var(--espacamento-md);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* Tipos de atendimento */
+.service-atendimento {
+  margin: var(--espacamento-md) 0;
+  padding: var(--espacamento-md) 0;
+  border-top: 1px solid var(--cor-linha);
+  border-bottom: 1px solid var(--cor-linha);
+}
+
+.atendimento-titulo {
+  font-size: var(--tamanho-pequeno);
+  font-weight: 600;
+  color: var(--cor-primaria);
+  margin-bottom: var(--espacamento-sm);
+}
+
+.atendimento-lista {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacamento-sm);
+}
+
+.badge-tipo {
+  display: inline-block;
+  background-color: #e8f0fe;
+  color: var(--cor-primaria);
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid var(--cor-primaria);
+}
+
+/* Botão saiba mais */
+.btn-small {
+  padding: 0.65rem 1.25rem !important;
+  font-size: 0.9rem !important;
+  width: 100%;
+  text-align: center;
+  margin-top: auto;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: var(--espacamento-md);
+  }
+
+  .service-card {
+    padding: var(--espacamento-md);
+  }
+
+  .service-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 2rem;
+  }
+
+  .service-card h3 {
+    font-size: 1.25rem;
+  }
+
+  .service-descricao {
+    font-size: 0.9rem;
+  }
+}

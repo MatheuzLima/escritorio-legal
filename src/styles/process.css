@@ -1,0 +1,155 @@
+/* PROCESS - Seção de como funciona o atendimento */
+
+.processo-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--espacamento-lg);
+  margin-bottom: var(--espacamento-xxl);
+  position: relative;
+  animation: fade-in 0.8s ease-out;
+}
+
+/* Linha conectora (desktop) */
+@media (min-width: 768px) {
+  .processo-timeline {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .processo-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 60px;
+    left: calc(100% - 50%);
+    width: calc(100% + 40px);
+    height: 3px;
+    background-color: var(--cor-secundaria);
+    opacity: 0.3;
+  }
+}
+
+.processo-item {
+  position: relative;
+  flex: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Número da etapa */
+.processo-numero {
+  position: relative;
+  z-index: 10;
+  margin-bottom: var(--espacamento-lg);
+}
+
+.processo-numero span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background-color: var(--cor-secundaria);
+  color: var(--cor-preto);
+  font-family: var(--fonte-titulo);
+  font-size: 2.5rem;
+  font-weight: 400;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(201, 169, 97, 0.25);
+  transition: all var(--transicao-rapida);
+}
+
+.processo-item:hover .processo-numero span {
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(201, 169, 97, 0.4);
+}
+
+/* Conteúdo da etapa */
+.processo-conteudo {
+  padding: 0 var(--espacamento-sm);
+}
+
+.processo-conteudo h3 {
+  color: var(--cor-branco);
+  margin-bottom: var(--espacamento-sm);
+  font-size: 1.25rem;
+}
+
+.processo-conteudo p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* CTA final */
+.processo-cta {
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: var(--espacamento-lg) var(--espacamento-xl);
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.processo-cta p {
+  font-size: 1.1rem;
+  margin-bottom: var(--espacamento-lg);
+  color: var(--cor-branco);
+}
+
+.processo-cta .btn-destaque {
+  margin-top: var(--espacamento-md);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .processo-timeline {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacamento-xl);
+  }
+
+  .processo-item:not(:last-child)::after {
+    display: none;
+  }
+
+  .processo-numero span {
+    width: 70px;
+    height: 70px;
+    font-size: 2rem;
+  }
+
+  .processo-conteudo h3 {
+    font-size: 1.1rem;
+  }
+
+  .processo-conteudo p {
+    font-size: 0.9rem;
+  }
+
+  .processo-cta {
+    padding: var(--espacamento-lg);
+  }
+
+  .processo-cta p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .processo-numero span {
+    width: 60px;
+    height: 60px;
+    font-size: 1.75rem;
+  }
+
+  .processo-conteudo {
+    padding: 0;
+  }
+
+  .processo-cta {
+    padding: var(--espacamento-md);
+  }
+}

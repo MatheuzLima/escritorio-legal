@@ -1,0 +1,238 @@
+/* HEADER - Componente de navegação fixa */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--cor-linha);
+  padding: var(--espacamento-md) 0;
+  z-index: 1000;
+  box-shadow: var(--sombra-leve);
+  transition: box-shadow var(--transicao-rapida);
+}
+
+.header:hover {
+  box-shadow: var(--sombra-media);
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacamento-lg);
+}
+
+/* Logo/Nome */
+.header-logo h4 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--cor-preto);
+}
+
+.header-logo h4 span {
+  color: var(--cor-secundaria);
+}
+
+.header-logo small {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: var(--cor-secundaria);
+  font-weight: 500;
+}
+
+/* Menu de navegação */
+.header-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.menu-list {
+  list-style: none;
+  display: flex;
+  gap: var(--espacamento-xl);
+  align-items: center;
+}
+
+.menu-list a {
+  font-size: 0.95rem;
+  color: var(--cor-preto);
+  font-weight: 400;
+  position: relative;
+  transition: color var(--transicao-rapida);
+}
+
+/* Efeito underline animado no hover */
+.menu-list a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--cor-secundaria);
+  transition: width var(--transicao-rapida);
+}
+
+.menu-list a:hover {
+  color: var(--cor-secundaria);
+}
+
+.menu-list a:hover::after {
+  width: 100%;
+}
+
+/* CTA no header */
+.header-cta .btn-contato {
+  padding: 0.65rem 1.5rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+/* Botão menu toggle (mobile) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  background: none;
+  border: none;
+  cursor: pointer;
+  gap: 6px;
+  padding: var(--espacamento-sm);
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 2.5px;
+  background-color: var(--cor-preto);
+  border-radius: 2px;
+  transition: all var(--transicao-rapida);
+  display: block;
+}
+
+/* Estado ativo do menu toggle */
+.menu-toggle.ativo span:nth-child(1) {
+  transform: rotate(45deg) translateY(10px);
+}
+
+.menu-toggle.ativo span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.ativo span:nth-child(3) {
+  transform: rotate(-45deg) translateY(-10px);
+}
+
+/* Responsividade - Tablet */
+@media (max-width: 1024px) {
+  .header-container {
+    gap: var(--espacamento-md);
+  }
+
+  .menu-list {
+    gap: var(--espacamento-lg);
+  }
+
+  .menu-list a {
+    font-size: 0.9rem;
+  }
+
+  .header-cta .btn-contato {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Responsividade - Mobile */
+@media (max-width: 768px) {
+  .header {
+    padding: var(--espacamento-sm) 0;
+  }
+
+  .header-container {
+    gap: var(--espacamento-md);
+  }
+
+  .header-logo h4 {
+    font-size: 1rem;
+  }
+
+  .header-logo small {
+    font-size: 0.7rem;
+  }
+
+  /* Mostrar botão menu mobile */
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* Menu mobile - oculto por padrão */
+  .header-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--cor-branco);
+    border-bottom: 1px solid var(--cor-linha);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transicao-normal);
+  }
+
+  /* Menu mobile - visível */
+  .header-nav.ativo {
+    max-height: 500px;
+  }
+
+  .menu-list {
+    flex-direction: column;
+    gap: 0;
+    align-items: stretch;
+  }
+
+  .menu-list li {
+    border-bottom: 1px solid var(--cor-linha);
+  }
+
+  .menu-list a {
+    display: block;
+    padding: var(--espacamento-md);
+    text-align: left;
+  }
+
+  .menu-list a::after {
+    display: none;
+  }
+
+  .menu-list a:hover {
+    background-color: var(--cor-cinza-claro);
+    padding-left: calc(var(--espacamento-md) + 8px);
+  }
+
+  /* Esconder CTA no mobile */
+  .header-cta {
+    display: none;
+  }
+
+  /* Adicionar CTA ao menu mobile */
+  .header-nav.ativo::after {
+    content: '';
+    display: block;
+    padding: var(--espacamento-md);
+    background-color: var(--cor-cinza-claro);
+  }
+}
+
+@media (max-width: 480px) {
+  .header-logo h4 {
+    font-size: 0.95rem;
+  }
+
+  .header-logo small {
+    font-size: 0.65rem;
+  }
+}
